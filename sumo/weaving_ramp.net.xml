@@ -1,0 +1,83 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<!-- Weaving-ramp network for the DAMA paper (Scenario III in-distribution geometry).
+     Built with Eclipse SUMO netconvert; build-time metadata stripped for anonymity. -->
+
+<net version="1.20" junctionCornerDetail="5" limitTurnSpeed="5.50" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/net_file.xsd">
+
+    <location netOffset="500.00,200.00" convBoundary="0.00,0.00,1480.00,200.00" origBoundary="-500.00,-200.00,980.00,0.00" projParameter="!"/>
+
+    <edge id=":d_0" function="internal">
+        <lane id=":d_0_0" index="0" speed="6.91" length="5.10" shape="921.46,192.00 922.76,191.86 923.93,191.46 924.97,190.78 925.88,189.84"/>
+    </edge>
+    <edge id=":d_1" function="internal">
+        <lane id=":d_1_0" index="0" speed="27.50" length="6.22" shape="921.46,192.00 923.20,192.50 924.20,193.60 925.19,194.70 926.93,195.20"/>
+        <lane id=":d_1_1" index="1" speed="27.50" length="6.22" shape="921.46,195.20 923.20,195.70 924.20,196.80 925.19,197.90 926.93,198.40"/>
+        <lane id=":d_1_2" index="2" speed="27.50" length="6.22" shape="921.46,198.40 926.93,198.40"/>
+    </edge>
+    <edge id=":m_0" function="internal">
+        <lane id=":m_0_0" index="0" speed="7.65" length="7.57" shape="494.45,187.63 495.79,189.54 497.20,190.91 498.69,191.73 500.24,192.00"/>
+    </edge>
+    <edge id=":m_1" function="internal">
+        <lane id=":m_1_0" index="0" speed="27.50" length="8.26" shape="491.98,192.00 500.24,192.00"/>
+        <lane id=":m_1_1" index="1" speed="27.50" length="8.26" shape="491.98,195.20 500.24,195.20"/>
+        <lane id=":m_1_2" index="2" speed="27.50" length="8.26" shape="491.98,198.40 500.24,198.40"/>
+    </edge>
+
+    <edge id="main_in" from="w0" to="m" priority="-1">
+        <lane id="main_in_0" index="0" speed="30.00" length="491.98" shape="-0.00,192.00 491.98,192.00"/>
+        <lane id="main_in_1" index="1" speed="30.00" length="491.98" shape="-0.00,195.20 491.98,195.20"/>
+        <lane id="main_in_2" index="2" speed="30.00" length="491.98" shape="-0.00,198.40 491.98,198.40"/>
+    </edge>
+    <edge id="main_out" from="d" to="e0" priority="-1">
+        <lane id="main_out_0" index="0" speed="30.00" length="553.07" shape="926.93,195.20 1480.00,195.20"/>
+        <lane id="main_out_1" index="1" speed="30.00" length="553.07" shape="926.93,198.40 1480.00,198.40"/>
+    </edge>
+    <edge id="off_out" from="d" to="r1" priority="-1">
+        <lane id="off_out_0" index="0" speed="18.00" length="216.41" shape="925.88,189.84 1058.74,19.02"/>
+    </edge>
+    <edge id="on_in" from="r0" to="m" priority="-1">
+        <lane id="on_in_0" index="0" speed="20.00" length="219.78" shape="381.37,-0.82 494.45,187.63"/>
+    </edge>
+    <edge id="weave" from="m" to="d" priority="-1">
+        <lane id="weave_0" index="0" speed="25.00" length="421.22" shape="500.24,192.00 921.46,192.00"/>
+        <lane id="weave_1" index="1" speed="25.00" length="421.22" shape="500.24,195.20 921.46,195.20"/>
+        <lane id="weave_2" index="2" speed="25.00" length="421.22" shape="500.24,198.40 921.46,198.40"/>
+    </edge>
+
+    <junction id="d" type="priority" x="920.00" y="200.00" incLanes="weave_0 weave_1 weave_2" intLanes=":d_0_0 :d_1_0 :d_1_1 :d_1_2" shape="926.93,200.00 926.93,193.60 926.09,193.29 926.01,192.91 926.16,192.36 926.53,191.67 927.14,190.82 924.61,188.86 923.73,189.71 923.22,190.01 922.68,190.23 922.09,190.36 921.46,190.40 921.46,200.00">
+        <request index="0" response="0000" foes="0000" cont="0"/>
+        <request index="1" response="0000" foes="0000" cont="0"/>
+        <request index="2" response="0000" foes="1000" cont="0"/>
+        <request index="3" response="0100" foes="0100" cont="0"/>
+    </junction>
+    <junction id="e0" type="dead_end" x="1480.00" y="200.00" incLanes="main_out_0 main_out_1" intLanes="" shape="1480.00,193.60 1480.00,200.00"/>
+    <junction id="m" type="priority" x="500.00" y="200.00" incLanes="on_in_0 main_in_0 main_in_1 main_in_2" intLanes=":m_0_0 :m_1_0 :m_1_1 :m_1_2" shape="500.24,200.00 500.24,190.40 498.74,190.00 498.00,189.50 497.27,188.81 496.54,187.91 495.82,186.81 493.07,188.46 493.47,189.54 493.38,189.91 493.10,190.18 492.63,190.35 491.98,190.40 491.98,200.00">
+        <request index="0" response="1110" foes="1110" cont="0"/>
+        <request index="1" response="0000" foes="0001" cont="0"/>
+        <request index="2" response="0000" foes="0001" cont="0"/>
+        <request index="3" response="0000" foes="0001" cont="0"/>
+    </junction>
+    <junction id="r0" type="dead_end" x="380.00" y="0.00" incLanes="" intLanes="" shape="380.00,0.00 382.74,-1.65"/>
+    <junction id="r1" type="dead_end" x="1060.00" y="20.00" incLanes="off_out_0" intLanes="" shape="1057.47,18.04 1060.00,20.00"/>
+    <junction id="w0" type="dead_end" x="0.00" y="200.00" incLanes="" intLanes="" shape="-0.00,200.00 -0.00,190.40"/>
+
+    <connection from="main_in" to="weave" fromLane="0" toLane="0" via=":m_1_0" dir="s" state="M"/>
+    <connection from="main_in" to="weave" fromLane="1" toLane="1" via=":m_1_1" dir="s" state="M"/>
+    <connection from="main_in" to="weave" fromLane="2" toLane="2" via=":m_1_2" dir="s" state="M"/>
+    <connection from="on_in" to="weave" fromLane="0" toLane="0" via=":m_0_0" dir="r" state="m"/>
+    <connection from="weave" to="off_out" fromLane="0" toLane="0" via=":d_0_0" dir="r" state="M"/>
+    <connection from="weave" to="main_out" fromLane="0" toLane="0" via=":d_1_0" dir="s" state="M"/>
+    <connection from="weave" to="main_out" fromLane="1" toLane="1" via=":d_1_1" dir="s" state="M"/>
+    <connection from="weave" to="main_out" fromLane="2" toLane="1" via=":d_1_2" dir="s" state="m"/>
+
+    <connection from=":d_0" to="off_out" fromLane="0" toLane="0" dir="r" state="M"/>
+    <connection from=":d_1" to="main_out" fromLane="0" toLane="0" dir="s" state="M"/>
+    <connection from=":d_1" to="main_out" fromLane="1" toLane="1" dir="s" state="M"/>
+    <connection from=":d_1" to="main_out" fromLane="2" toLane="1" dir="s" state="M"/>
+    <connection from=":m_0" to="weave" fromLane="0" toLane="0" dir="r" state="M"/>
+    <connection from=":m_1" to="weave" fromLane="0" toLane="0" dir="s" state="M"/>
+    <connection from=":m_1" to="weave" fromLane="1" toLane="1" dir="s" state="M"/>
+    <connection from=":m_1" to="weave" fromLane="2" toLane="2" dir="s" state="M"/>
+
+</net>

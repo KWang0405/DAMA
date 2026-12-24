@@ -1,0 +1,17 @@
+__pycache__/
+*.pyc
+.env
+.DS_Store
+
+# Generated artefacts (regenerated per run)
+results/
+configs/
+sumo/routes_*.rou.xml
+sumo/*.tripinfo.xml
+sumo/*_summary.xml
+*.log
+.venv/
+.env.*
+*.pem
+*.key
+.pytest_cache/
